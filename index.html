@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chain Essence — The Nature of Blockchain & Trustless Systems | 链之本质</title>
+<meta name="description" content="A first-principles system for understanding blockchain. The trust problem, fundamentals, smart contracts, trade-offs, the trust spectrum, the cross-chain problem, the Psy Protocol deep dive, and the evolution timeline. Bilingual EN / 中文.">
+<meta name="keywords" content="blockchain, trustless systems, zero knowledge, ZK rollup, smart contracts, cross-chain, Psy Protocol, Bitcoin, Ethereum, 区块链, 信任最小化, 零知识证明">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://chain.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://chain.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://chain.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://chain.psyverse.fun/">
+<meta property="og:title" content="Chain Essence — The Nature of Blockchain & Trustless Systems">
+<meta property="og:description" content="A first-principles map of blockchain, trust, and verification — with a Psy Protocol deep dive.">
+<meta property="og:url" content="https://chain.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chain Essence · 链之本质">
+<meta name="twitter:description" content="The nature of blockchain, from first principles.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0d12">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Chain Essence","alternateName":"链之本质","description":"A system to understand blockchain and trustless systems from first principles.","url":"https://chain.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230a0d12'/><rect x='5' y='8' width='6' height='6' fill='none' stroke='%2356e6c8' stroke-width='1.5'/><rect x='13' y='8' width='6' height='6' fill='none' stroke='%2356e6c8' stroke-width='1.5'/><rect x='21' y='8' width='6' height='6' fill='none' stroke='%2356e6c8' stroke-width='1.5'/><line x1='11' y1='11' x2='13' y2='11' stroke='%2356e6c8' stroke-width='1.2'/><line x1='19' y1='11' x2='21' y2='11' stroke='%2356e6c8' stroke-width='1.2'/><circle cx='16' cy='22' r='4' fill='none' stroke='%23ffd166' stroke-width='1.4'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<style>
+:root{
+  --void:#0a0d12; --void-2:#11161e; --void-3:#1a2230; --rim:#252e40;
+  --text:#e7ecf2; --text-2:rgba(231,236,242,.66); --text-3:rgba(231,236,242,.32);
+  --line:rgba(231,236,242,.10); --line-strong:rgba(231,236,242,.24);
+  --teal:#56e6c8;          /* trustless · primary */
+  --gold:#ffd166;          /* zk / proof / value */
+  --rose:#ff6b9d;          /* trust required / risk */
+  --azure:#7fb6e0;          /* L1 / settlement */
+  --violet:#a78bfa;          /* compute / smart contract */
+  --good:#5ee2a0; --bad:#e07578;
+  --display:'IBM Plex Serif',serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);color:var(--text);
+  font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;
+  min-height:100vh;overflow-x:hidden;
+}
+body.zh{font-family:'Noto Sans SC',sans-serif;}
+body.zh .display{font-family:'Noto Serif SC',serif;}
+.display{font-family:var(--display);letter-spacing:-.012em;font-weight:500;}
+.mono{font-family:var(--mono);}
+a{color:var(--teal);text-decoration:none;}
+a:hover{color:var(--gold);}
+
+.bg{position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 22% 18%,rgba(86,230,200,.05) 0%,transparent 50%),
+    radial-gradient(circle at 78% 82%,rgba(255,209,102,.04) 0%,transparent 50%),
+    var(--void);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(231,236,242,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(231,236,242,.018) 1px,transparent 1px);
+  background-size:48px 48px;}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1320px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:20px;}
+.brand{display:flex;align-items:center;gap:12px;font-weight:500;}
+.brand-mark{width:36px;height:36px;background:var(--void-2);border:1px solid var(--teal);display:grid;place-items:center;position:relative;}
+.brand-mark::before,.brand-mark::after,.brand-mark span{content:"";position:absolute;width:7px;height:7px;border:1px solid var(--teal);}
+.brand-mark::before{left:5px;top:9px;}
+.brand-mark::after{left:14px;top:9px;}
+.brand-mark span{display:block;left:23px;top:9px;}
+.brand-text{font-family:var(--display);font-size:1.32rem;font-weight:500;letter-spacing:-.005em;}
+.brand-text small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--text-3);letter-spacing:.16em;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;}
+.nav-links a{color:var(--text-2);font-size:.78rem;font-weight:500;transition:color .15s;font-family:var(--mono);text-transform:lowercase;letter-spacing:.04em;}
+.nav-links a:hover{color:var(--teal);}
+.lang-btn{padding:6px 14px;border:1px solid var(--line-strong);background:transparent;color:var(--text);border-radius:0;font-family:var(--mono);font-size:.78rem;cursor:pointer;transition:all .15s;letter-spacing:.06em;}
+.lang-btn:hover{border-color:var(--teal);color:var(--teal);}
+@media(max-width:1100px){.nav-links{display:none;}}
+
+section{padding:110px 32px;position:relative;}
+.wrap{max-width:1320px;margin:0 auto;}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:.74rem;color:var(--teal);letter-spacing:.22em;text-transform:uppercase;padding:5px 0 5px 18px;border-left:2px solid var(--teal);margin-bottom:24px;}
+h1{font-family:var(--display);font-size:clamp(2.8rem,7vw,6rem);line-height:1;letter-spacing:-.025em;margin-bottom:24px;font-weight:500;}
+h1 .it{font-style:italic;color:var(--gold);}
+h2{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;font-weight:500;}
+h3{font-family:var(--display);font-size:1.5rem;font-weight:500;margin-bottom:8px;}
+h4{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;}
+.lede{font-size:1.15rem;color:var(--text-2);max-width:820px;line-height:1.75;}
+.lede em{color:var(--gold);font-style:italic;}
+.section-head{margin-bottom:48px;max-width:840px;}
+
+/* HERO */
+.hero{padding:170px 32px 80px;}
+.hero h1{max-width:1100px;}
+.hero h1 small{display:block;font-family:var(--mono);font-size:.92rem;font-weight:400;color:var(--text-3);letter-spacing:.08em;margin-top:18px;}
+.hero .lede{margin-bottom:36px;font-size:1.2rem;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{padding:13px 26px;border-radius:0;font-family:var(--mono);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;letter-spacing:.04em;}
+.btn-pri{background:var(--teal);color:var(--void);}
+.btn-pri:hover{background:var(--gold);}
+.btn-sec{background:transparent;border-color:var(--line-strong);color:var(--text);}
+.btn-sec:hover{border-color:var(--teal);color:var(--teal);}
+
+.formula{margin-top:60px;padding:24px;background:var(--void-2);border:1px solid var(--line);max-width:920px;}
+.formula .label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;color:var(--text-3);margin-bottom:10px;text-transform:uppercase;}
+.formula .eq{font-family:var(--display);font-size:1.4rem;color:var(--text);}
+.formula b{color:var(--teal);}
+
+/* MODULE 1 — PROBLEM */
+.prob-stage{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:880px){.prob-stage{grid-template-columns:1fr;}}
+.prob-card{padding:30px;background:var(--void-2);border:1px solid var(--line);border-top:3px solid;}
+.prob-card.t1{border-top-color:var(--rose);}
+.prob-card.t2{border-top-color:var(--gold);}
+.prob-card.t3{border-top-color:var(--violet);}
+.prob-card.t4{border-top-color:var(--azure);}
+.prob-card .num{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;}
+.prob-card.t1 .num{color:var(--rose);}
+.prob-card.t2 .num{color:var(--gold);}
+.prob-card.t3 .num{color:var(--violet);}
+.prob-card.t4 .num{color:var(--azure);}
+.prob-card h5{font-family:var(--display);font-size:1.5rem;font-weight:500;margin:6px 0 12px;}
+.prob-card p{color:var(--text);font-size:.96rem;line-height:1.75;margin-bottom:12px;}
+.prob-card strong{color:var(--gold);}
+.prob-card .example{margin-top:14px;padding:14px;background:var(--void);border-left:2px solid;font-family:var(--mono);font-size:.82rem;color:var(--text-2);}
+.prob-card.t1 .example{border-left-color:var(--rose);}
+.prob-card.t2 .example{border-left-color:var(--gold);}
+.prob-card.t3 .example{border-left-color:var(--violet);}
+.prob-card.t4 .example{border-left-color:var(--azure);}
+
+/* MODULE 2 — FUNDAMENTALS */
+.fund-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);padding:30px;}
+.fund-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+@media(max-width:880px){.fund-grid{grid-template-columns:1fr;}}
+.fund-card{padding:24px;background:var(--void);border:1px solid var(--line);border-top:3px solid var(--teal);}
+.fund-card .lbl{font-family:var(--mono);font-size:.7rem;color:var(--teal);letter-spacing:.16em;text-transform:uppercase;}
+.fund-card h5{font-family:var(--display);font-size:1.3rem;margin:6px 0 12px;}
+.fund-card p{font-size:.92rem;color:var(--text-2);line-height:1.7;margin-bottom:10px;}
+.fund-card .formula-line{margin-top:14px;padding:10px 14px;background:var(--void-2);border:1px dashed var(--line);font-family:var(--mono);font-size:.82rem;color:var(--gold);}
+.fund-chain{padding:24px;background:var(--void);border:1px solid var(--line);overflow-x:auto;}
+.fund-chain svg{width:100%;min-width:780px;height:160px;display:block;}
+.fund-explain{margin-top:18px;font-family:var(--mono);font-size:.82rem;color:var(--text-2);text-align:center;font-style:italic;}
+.fund-explain b{color:var(--teal);font-style:normal;}
+
+/* MODULE 3 — SMART CONTRACTS */
+.sc-stage{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:980px){.sc-stage{grid-template-columns:1fr;}}
+.sc-evo{padding:30px;background:var(--void-2);border:1px solid var(--line);}
+.sc-step{padding:14px 18px;background:var(--void);border:1px solid var(--line);border-left:3px solid var(--violet);margin-bottom:8px;}
+.sc-step .stage{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);}
+.sc-step .name{font-family:var(--display);font-size:1.1rem;margin:4px 0 6px;}
+.sc-step p{font-size:.86rem;color:var(--text-2);line-height:1.65;}
+.sc-eg{padding:30px;background:var(--void-2);border:1px solid var(--line);}
+.sc-eg h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin-bottom:14px;}
+.sc-eg pre{font-family:var(--mono);font-size:.82rem;background:var(--void);border:1px solid var(--line);padding:18px;color:var(--text);overflow-x:auto;line-height:1.6;}
+.sc-eg pre .kw{color:var(--violet);}
+.sc-eg pre .str{color:var(--good);}
+.sc-eg pre .com{color:var(--text-3);font-style:italic;}
+.sc-eg pre .num{color:var(--gold);}
+.sc-eg .gloss{margin-top:14px;font-family:var(--mono);font-size:.78rem;color:var(--text-2);font-style:italic;line-height:1.6;}
+
+/* MODULE 4 — TRADE-OFFS */
+.to-stage{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:880px){.to-stage{grid-template-columns:1fr;}}
+.to-card{padding:24px;background:var(--void-2);border:1px solid var(--line);}
+.to-card .axis{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:14px;}
+.to-card .left,.to-card .right{padding:12px;background:var(--void);border:1px solid var(--line);text-align:center;}
+.to-card .left{border-left:3px solid var(--teal);}
+.to-card .right{border-right:3px solid var(--gold);}
+.to-card .left .name,.to-card .right .name{font-family:var(--display);font-size:1.04rem;font-weight:500;}
+.to-card .vs{font-family:var(--mono);font-size:.74rem;color:var(--text-3);letter-spacing:.14em;}
+.to-card p{font-size:.92rem;color:var(--text-2);line-height:1.7;}
+.to-card .examples{margin-top:14px;font-family:var(--mono);font-size:.74rem;color:var(--text-3);font-style:italic;line-height:1.65;}
+.to-card .examples b{color:var(--teal);font-style:normal;}
+
+/* MODULE 5 — TRUST SPECTRUM */
+.ts-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);padding:30px;}
+.ts-axis{padding:30px;background:var(--void);border:1px solid var(--line);}
+.ts-axis svg{width:100%;height:240px;display:block;}
+.ts-table{margin-top:24px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);}
+.ts-row{display:grid;grid-template-columns:1.4fr 110px 1fr 1fr;gap:14px;padding:12px 18px;background:var(--void);align-items:center;}
+.ts-row.head{background:var(--void-3);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);}
+.ts-row .name{font-family:var(--display);font-size:1.04rem;}
+.ts-row .name small{display:block;font-family:var(--sans);font-size:.74rem;color:var(--text-3);font-style:italic;margin-top:2px;}
+.ts-row .level{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid;text-align:center;}
+.ts-row .level.high{color:var(--rose);border-color:var(--rose);}
+.ts-row .level.med{color:var(--gold);border-color:var(--gold);}
+.ts-row .level.low{color:var(--teal);border-color:var(--teal);}
+.ts-row .num{font-family:var(--mono);font-size:.78rem;color:var(--text-2);}
+@media(max-width:780px){.ts-row{grid-template-columns:1fr 80px;}.ts-row > .num{display:none;}.ts-row.head{display:none;}}
+
+/* MODULE 6 — CROSS-CHAIN */
+.xc-stage{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:880px){.xc-stage{grid-template-columns:1fr;}}
+.xc-half{padding:30px;background:var(--void-2);border:1px solid var(--line);}
+.xc-half h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:14px;}
+.xc-half h5.good{color:var(--teal);}
+.xc-half p{color:var(--text);font-size:.94rem;line-height:1.75;margin-bottom:12px;}
+.xc-half strong{color:var(--gold);}
+.bridges{margin-top:18px;display:flex;flex-direction:column;gap:8px;}
+.bridge-row{display:grid;grid-template-columns:1fr auto 80px;gap:14px;padding:10px 14px;background:var(--void);border:1px solid var(--line);align-items:center;font-size:.86rem;}
+.bridge-row .name{font-family:var(--mono);}
+.bridge-row .yr{font-family:var(--mono);font-size:.78rem;color:var(--text-3);}
+.bridge-row .loss{font-family:var(--mono);font-size:.78rem;color:var(--bad);text-align:right;}
+
+/* MODULE 7 — PSY DEEP DIVE */
+.psy-stage{margin-top:30px;background:linear-gradient(180deg,var(--void-2),var(--void-3));border:1px solid var(--teal);padding:40px;}
+.psy-intro{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;margin-bottom:30px;}
+@media(max-width:880px){.psy-intro{grid-template-columns:1fr;}}
+.psy-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;background:var(--void);border:1px solid var(--teal);}
+.psy-mark .glyph{font-family:'Noto Serif SC',serif;font-size:6rem;color:var(--teal);line-height:1;font-weight:700;}
+.psy-mark .name{font-family:var(--display);font-size:1.4rem;margin-top:14px;text-align:center;}
+.psy-mark .tag{font-family:var(--mono);font-size:.74rem;color:var(--text-3);letter-spacing:.14em;margin-top:8px;text-transform:uppercase;text-align:center;}
+.psy-content h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:18px 0 8px;font-weight:500;}
+.psy-content h5:first-child{margin-top:0;}
+.psy-content p{margin-bottom:12px;color:var(--text);font-size:.98rem;line-height:1.75;}
+.psy-content strong{color:var(--teal);}
+.psy-content em{color:var(--gold);font-style:italic;}
+.psy-flow{margin-top:24px;padding:24px;background:var(--void);border:1px solid var(--line);}
+.psy-flow h6{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.psy-flow svg{width:100%;height:280px;display:block;}
+.psy-cmp{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:780px){.psy-cmp{grid-template-columns:1fr;}}
+.psy-cmp-col{padding:24px;background:var(--void);border:1px solid var(--line);border-top:3px solid;}
+.psy-cmp-col.bad{border-top-color:var(--rose);}
+.psy-cmp-col.good{border-top-color:var(--teal);}
+.psy-cmp-col h6{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;}
+.psy-cmp-col.bad h6{color:var(--rose);}
+.psy-cmp-col.good h6{color:var(--teal);}
+.psy-cmp-col ul{margin-left:18px;color:var(--text-2);font-size:.9rem;line-height:1.8;}
+.psy-cmp-col ul li{margin-bottom:6px;}
+.psy-repos{margin-top:18px;padding:14px 18px;background:var(--void-2);border:1px dashed var(--line);font-family:var(--mono);font-size:.78rem;color:var(--text-2);line-height:1.7;}
+.psy-repos b{color:var(--teal);font-style:normal;}
+.psy-repos a{color:var(--gold);}
+.psy-disclaimer{margin-top:18px;padding:14px 18px;background:var(--void-2);border-left:2px solid var(--azure);font-family:var(--mono);font-size:.76rem;color:var(--text-2);line-height:1.65;font-style:italic;}
+.psy-disclaimer b{color:var(--azure);font-style:normal;}
+
+/* MODULE 8 — TIMELINE */
+.tl-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);padding:30px;}
+.tl-axis{position:relative;height:80px;background:var(--void);border:1px solid var(--line);margin-bottom:24px;}
+.tl-axis::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--azure),var(--violet),var(--gold),var(--teal));transform:translateY(-50%);}
+.tl-event{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--void);border:2px solid var(--teal);transform:translate(-50%,-50%);cursor:pointer;transition:all .2s;}
+.tl-event:hover,.tl-event.active{transform:translate(-50%,-50%) scale(1.5);background:var(--teal);box-shadow:0 0 16px var(--teal);}
+.tl-event-label{position:absolute;top:calc(50% + 14px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.7rem;color:var(--text-2);white-space:nowrap;pointer-events:none;}
+.tl-event-label small{display:block;font-family:var(--display);font-style:italic;font-size:.84rem;color:var(--text-3);text-align:center;}
+.tl-detail{display:grid;grid-template-columns:280px 1fr;gap:30px;background:var(--void);border:1px solid var(--line);padding:24px;}
+@media(max-width:780px){.tl-detail{grid-template-columns:1fr;}}
+.tl-detail .when{font-family:var(--mono);font-size:.78rem;color:var(--teal);letter-spacing:.06em;}
+.tl-detail .title{font-family:var(--display);font-size:1.6rem;font-weight:500;margin-bottom:6px;}
+.tl-detail .body p{margin-bottom:12px;color:var(--text);}
+.tl-detail .body strong{color:var(--gold);}
+.tl-detail h5{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--azure);margin:18px 0 8px;font-weight:500;}
+.tl-detail ul{margin-left:18px;color:var(--text-2);}
+.tl-detail ul li{margin-bottom:5px;font-size:.92rem;}
+
+/* SIMULATOR — bonus */
+.sim-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);padding:30px;display:grid;grid-template-columns:340px 1fr;gap:30px;}
+@media(max-width:980px){.sim-stage{grid-template-columns:1fr;}}
+.sim-controls{display:flex;flex-direction:column;gap:14px;}
+.sim-slider{padding:14px;background:var(--void);border:1px solid var(--line);}
+.sim-slider .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.sim-slider .lbl{font-family:var(--display);font-size:1rem;}
+.sim-slider .val{font-family:var(--mono);font-size:.9rem;color:var(--gold);font-weight:600;}
+.sim-slider input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--rim);border-radius:2px;outline:none;}
+.sim-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--teal);border-radius:0;cursor:pointer;}
+.sim-effects{display:flex;flex-direction:column;gap:10px;}
+.sim-fx{padding:14px 18px;background:var(--void);border:1px solid var(--line);border-left:3px solid;display:grid;grid-template-columns:120px 1fr 90px;gap:14px;align-items:center;}
+.sim-fx.good{border-left-color:var(--teal);}
+.sim-fx.bad{border-left-color:var(--rose);}
+.sim-fx.neutral{border-left-color:var(--gold);}
+.sim-fx .domain{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);}
+.sim-fx .desc{font-size:.92rem;color:var(--text);}
+.sim-fx .delta{font-family:var(--mono);font-size:.86rem;text-align:right;}
+.sim-fx.good .delta{color:var(--teal);}
+.sim-fx.bad .delta{color:var(--rose);}
+.sim-fx.neutral .delta{color:var(--gold);}
+
+/* STRIPS */
+.strip{padding:74px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--void-2),var(--void));}
+.strip-quote{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.6rem);font-style:italic;text-align:center;max-width:980px;margin:0 auto;line-height:1.32;letter-spacing:-.015em;}
+.strip-quote .accent{color:var(--teal);font-style:normal;}
+.strip-quote .gold{color:var(--gold);font-style:normal;}
+.strip-attr{text-align:center;font-family:var(--mono);font-size:.74rem;color:var(--text-3);margin-top:20px;letter-spacing:.16em;text-transform:uppercase;}
+
+footer{padding:74px 32px 36px;border-top:1px solid var(--line);background:var(--void-2);}
+.foot-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;}
+@media(max-width:740px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-col h5{font-family:var(--mono);font-size:.7rem;color:var(--text-3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+.foot-col a{display:block;padding:5px 0;color:var(--text-2);font-size:.86rem;transition:color .15s;}
+.foot-col a:hover{color:var(--teal);}
+.foot-bot{max-width:1320px;margin:32px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:.74rem;color:var(--text-3);}
+
+.fadeup{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s;}
+.fadeup.in{opacity:1;transform:translateY(0);}
+*::-webkit-scrollbar{width:8px;height:8px;}
+*::-webkit-scrollbar-track{background:var(--void);}
+*::-webkit-scrollbar-thumb{background:var(--rim);border-radius:0;}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark"><span></span></div>
+      <div class="brand-text">
+        <span data-en="Chain Essence" data-zh="链之本质"></span>
+        <small data-en="A first-principles map" data-zh="第一性原理之图"></small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#problem" data-en="problem" data-zh="问题"></a>
+      <a href="#fundamentals" data-en="fundamentals" data-zh="基础"></a>
+      <a href="#contracts" data-en="contracts" data-zh="合约"></a>
+      <a href="#tradeoffs" data-en="trade-offs" data-zh="权衡"></a>
+      <a href="#trust" data-en="trust" data-zh="信任"></a>
+      <a href="#crosschain" data-en="cross-chain" data-zh="跨链"></a>
+      <a href="#psy" data-en="psy protocol" data-zh="psy"></a>
+      <a href="#timeline" data-en="timeline" data-zh="时间线"></a>
+      <a href="#simulate" data-en="simulate" data-zh="模拟"></a>
+    </div>
+    <button class="lang-btn" id="lang-btn">中文</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:170px 32px 80px;">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span data-en="THE NATURE OF BLOCKCHAIN & TRUSTLESS SYSTEMS" data-zh="区块链与去信任系统的本质"></span>
+    </div>
+    <h1>
+      <span data-en="Blockchain is not a <span class='it'>technology</span>.<br>It is an answer to a <span class='it'>question</span>." data-zh="区块链不是一门<span class='it'>技术</span>。<br>它是一道<span class='it'>问题</span>的答案。"></span>
+      <small data-en="The question: how do strangers coordinate value without trusting each other or any central party?" data-zh="问题：陌生人如何在不信任彼此或任何中央方的情况下协调价值？"></small>
+    </h1>
+    <p class="lede">
+      <span data-en="Most blockchain explainers start with what blockchain <em>is</em>. This one starts with what problem it <em>solves</em>, what it <em>costs</em>, and where it actually goes <em>wrong</em>. Eight modules — from the trust problem to a deep dive on Psy Protocol's ZK approach — plus an interactive trust simulator. No hype. First principles." data-zh="多数区块链解释从「它是什么」开始。本站从「它解决什么问题」、「它的代价」、「它的真实失败之处」开始。八个模块 —— 从信任问题到 Psy Protocol 的 ZK 路径深入剖析 —— 加一个交互式信任模拟器。无炒作。第一性原理。"></span>
+    </p>
+    <div class="cta-row">
+      <a href="#problem" class="btn btn-pri"><span data-en="Start with the problem" data-zh="从问题开始"></span> →</a>
+      <a href="#psy" class="btn btn-sec"><span data-en="Skip to Psy Protocol" data-zh="直接看 Psy Protocol"></span></a>
+    </div>
+
+    <div class="formula">
+      <div class="label" data-en="THE OPERATING EQUATION" data-zh="运行方程"></div>
+      <div class="eq"><b>Blockchain</b> = <b>State</b> + <b>Consensus</b> + <b>Cryptography</b> + <b>Incentives</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="Trust is <span class='accent'>expensive</span>.<br>Cryptography is sometimes <span class='gold'>cheaper</span>." data-zh="信任<span class='accent'>昂贵</span>。<br>密码学有时更<span class='gold'>便宜</span>。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Chain Essence · Premise" data-zh="— 链之本质 · 前提"></p>
+  </div>
+</section>
+
+<!-- MODULE 1 — PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 01 · <span data-en="The Problem Layer" data-zh="问题层"></span></h4>
+      <h2><span data-en="Four problems blockchain was built to address." data-zh="区块链所要应对的四个问题。"></span></h2>
+      <p class="lede"><span data-en="Before "what is blockchain," ask "what failed before blockchain." Four problems pre-dated and motivated every design decision in the space." data-zh="在问"区块链是什么"之前，先问"区块链之前失败了什么"。四个问题先于并驱动了这一领域的每一个设计决定。"></span></p>
+    </div>
+
+    <div class="prob-stage" id="prob-stage"></div>
+  </div>
+</section>
+
+<!-- MODULE 2 — FUNDAMENTALS -->
+<section id="fundamentals" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 02 · <span data-en="Blockchain Fundamentals" data-zh="区块链基础"></span></h4>
+      <h2><span data-en="Three primitives. One emergent property." data-zh="三个原语。一种涌现属性。"></span></h2>
+      <p class="lede"><span data-en="A blockchain is what you get when you combine <strong>blocks</strong> (containers), <strong>hashes</strong> (cryptographic seals), and <strong>consensus</strong> (agreement procedure). Bitcoin (2009) was the first system to compose all three into a working answer to the trust problem." data-zh="区块链是当你将<strong>区块</strong>（容器）、<strong>哈希</strong>（密码封印）、<strong>共识</strong>（一致性程序）组合时所得之物。比特币（2009）是首个将三者组合为信任问题可行答案的系统。"></span></p>
+    </div>
+
+    <div class="fund-stage">
+      <div class="fund-grid" id="fund-grid"></div>
+      <div class="fund-chain">
+        <svg viewBox="0 0 800 160" id="chain-svg"></svg>
+      </div>
+      <div class="fund-explain" data-en="Each <b>block</b> contains a list of transactions and a <b>hash</b> of the previous block. Change one byte anywhere → every subsequent hash changes → fraud is instantly visible." data-zh="每个<b>区块</b>含有一组交易与上一区块的<b>哈希</b>。改动任何一字节 → 后续每个哈希都改变 → 欺诈立即可见。"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 — SMART CONTRACTS -->
+<section id="contracts">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 03 · <span data-en="Smart Contract Evolution" data-zh="智能合约演化"></span></h4>
+      <h2><span data-en="From "send money" to "run programs"." data-zh="从「转账」到「跑程序」。"></span></h2>
+      <p class="lede"><span data-en="Bitcoin can verify transactions. Ethereum (2015) generalizes the model: any verifiable computation, written in a programming language, executed by every node, with state persisting across blocks. The chain becomes a <em>world computer</em>." data-zh="比特币可验证交易。以太坊（2015）将模型推广：任何可验证的计算、用编程语言书写、由每节点执行、状态跨区块持久。链成为<em>世界计算机</em>。"></span></p>
+    </div>
+
+    <div class="sc-stage">
+      <div class="sc-evo" id="sc-evo"></div>
+      <div class="sc-eg">
+        <h5 data-en="Minimal Solidity contract" data-zh="最小 Solidity 合约"></h5>
+        <pre><span class="kw">contract</span> Lock {
+  <span class="kw">address</span> owner;
+  <span class="kw">uint</span> unlockTime;
+
+  <span class="kw">constructor</span>(<span class="kw">uint</span> _t) <span class="kw">payable</span> {
+    owner = msg.sender;
+    unlockTime = _t;
+  }
+
+  <span class="kw">function</span> withdraw() <span class="kw">public</span> {
+    <span class="kw">require</span>(block.timestamp >= unlockTime,
+            <span class="str">"too early"</span>);
+    <span class="kw">require</span>(msg.sender == owner,
+            <span class="str">"not owner"</span>);
+    <span class="kw">payable</span>(owner).transfer(<span class="kw">address</span>(<span class="kw">this</span>).balance);
+  }
+}</pre>
+        <div class="gloss" data-en="A vault that releases funds only after a deadline AND only to the depositor. Enforced by <b>code on every node</b>, not by a custodian. ~30 lines of Solidity replaces a trust agreement, an escrow, and a lawyer." data-zh="一个仅在期限后且仅向存款人释放资金的金库。由<b>每个节点上的代码</b>强制执行，而非由托管方执行。约 30 行 Solidity 替代信任协议、托管、律师。"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4 — TRADE-OFFS -->
+<section id="tradeoffs" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 04 · <span data-en="The Trade-off Layer" data-zh="权衡层"></span></h4>
+      <h2><span data-en="You cannot have all three." data-zh="三者不可兼得。"></span></h2>
+      <p class="lede"><span data-en="Vitalik Buterin's <em>blockchain trilemma</em>: every chain trades off some combination of <strong>decentralization</strong>, <strong>scalability</strong>, and <strong>security</strong>. Picking any two means sacrificing the third — at least with current cryptographic primitives." data-zh="Vitalik Buterin 的<em>区块链三元悖论</em>：每条链都在<strong>去中心化</strong>、<strong>可扩展性</strong>、<strong>安全性</strong>之间权衡某种组合。取其二必舍其三 —— 至少在当前密码学原语下。"></span></p>
+    </div>
+
+    <div class="to-stage" id="to-stage"></div>
+  </div>
+</section>
+
+<!-- MODULE 5 — TRUST SPECTRUM -->
+<section id="trust">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 05 · <span data-en="The Trust Spectrum" data-zh="信任光谱"></span></h4>
+      <h2><span data-en="Most "decentralized" systems aren't." data-zh="多数「去中心化」系统并非如此。"></span></h2>
+      <p class="lede"><span data-en="Trust isn't binary. The spectrum runs from <em>fully centralized</em> (one company controls everything) through <em>federated</em> and <em>multi-sig</em> arrangements down to <em>cryptographically trustless</em> (math, not people, enforces the rules). Where a system actually sits depends on what fails when one party is malicious." data-zh="信任非二元。光谱由<em>完全中心化</em>（一家公司掌控一切）经过<em>联邦</em>与<em>多签</em>安排，到<em>密码学去信任</em>（由数学而非人来强制规则）。系统真正所处的位置，取决于当一方作恶时什么会失效。"></span></p>
+    </div>
+
+    <div class="ts-stage">
+      <div class="ts-axis">
+        <svg viewBox="0 0 1100 240" id="ts-svg"></svg>
+      </div>
+      <div class="ts-table" id="ts-table"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="If a <span class='accent'>committee</span> can take your money,<br>your bridge is <span class='gold'>not</span> trustless." data-zh="如果一个<span class='accent'>委员会</span>可以拿走你的钱，<br>你的桥就<span class='gold'>不是</span>去信任的。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Chain Essence · Postulate IV" data-zh="— 链之本质 · 公设四"></p>
+  </div>
+</section>
+
+<!-- MODULE 6 — CROSS-CHAIN -->
+<section id="crosschain">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 06 · <span data-en="The Cross-Chain Problem" data-zh="跨链问题"></span></h4>
+      <h2><span data-en="Bridges are the weakest link." data-zh="桥是最薄弱的环节。"></span></h2>
+      <p class="lede"><span data-en="Each blockchain is a self-contained universe. Moving value between chains requires a <em>bridge</em> — and bridges are by far the most-attacked component in the entire crypto stack. <strong>$2.5+ billion</strong> has been stolen from cross-chain bridges since 2021. The problem is not implementation bugs (though those happen) — it's that most bridges secretly require trusting a small committee or multi-sig." data-zh="每条区块链都是自包含的宇宙。在链间转移价值需要<em>桥</em> —— 而桥是整个加密栈中被攻击最多的组件。自 2021 年以来，跨链桥共被盗 <strong>25 亿美元以上</strong>。问题不在实现错误（尽管常见） —— 而在于多数桥隐性地要求信任一个小型委员会或多签。"></span></p>
+    </div>
+
+    <div class="xc-stage">
+      <div class="xc-half">
+        <h5 data-en="WHY BRIDGES FAIL" data-zh="桥为何失败"></h5>
+        <p data-en="A bridge has to <strong>prove to chain B</strong> what happened on <strong>chain A</strong>. The chains can't directly read each other. Three approaches exist:" data-zh="桥需<strong>向链 B 证明</strong>在<strong>链 A</strong>上发生了什么。两链无法直接互读。三种方式存在："></p>
+        <p data-en="1. <strong>Trusted committee</strong> watches A and signs messages to B. <em>Compromise the committee, drain the bridge.</em>" data-zh="1. <strong>受信委员会</strong>监视 A 并向 B 签名消息。<em>拿下委员会，桥被掏空。</em>"></p>
+        <p data-en="2. <strong>Optimistic</strong> — assume honesty, allow challenges in a window. <em>Window-window attacks; long settlement.</em>" data-zh="2. <strong>乐观式</strong> —— 假设诚实，给予挑战窗口。<em>窗口攻击；结算缓慢。</em>"></p>
+        <p data-en="3. <strong>Cryptographic / ZK</strong> — generate a proof that the source-chain state actually contains the claim. <em>If the math holds, the bridge holds.</em>" data-zh="3. <strong>密码学 / ZK</strong> —— 生成证明，证明源链状态确实含此主张。<em>数学成立，桥就成立。</em>"></p>
+        <div class="bridges">
+          <div class="bridge-row"><span class="name">Ronin Bridge</span><span class="yr">2022</span><span class="loss">$625M</span></div>
+          <div class="bridge-row"><span class="name">Poly Network</span><span class="yr">2021</span><span class="loss">$611M</span></div>
+          <div class="bridge-row"><span class="name">Wormhole</span><span class="yr">2022</span><span class="loss">$326M</span></div>
+          <div class="bridge-row"><span class="name">Nomad Bridge</span><span class="yr">2022</span><span class="loss">$190M</span></div>
+          <div class="bridge-row"><span class="name">Harmony Bridge</span><span class="yr">2022</span><span class="loss">$100M</span></div>
+        </div>
+      </div>
+      <div class="xc-half">
+        <h5 class="good" data-en="WHAT A TRUSTLESS BRIDGE LOOKS LIKE" data-zh="去信任的桥应有的样子"></h5>
+        <p data-en="A bridge is genuinely <em>trust-minimized</em> only when an attacker who controls every operator <strong>cannot steal user funds</strong>. The only known way to achieve this today is to <strong>verify the source chain's consensus</strong> directly on the destination chain — using cryptographic proofs (ZK) so the verification is cheap." data-zh="一座桥真正<em>信任最小化</em>，唯有当掌控所有运营者的攻击者也<strong>无法盗取用户资金</strong>。今日已知唯一实现方式是在目标链上<strong>直接验证源链共识</strong> —— 使用密码学证明（ZK）使验证经济。"></p>
+        <p data-en="In practice this means: light-client of chain A's consensus, recursive ZK proofs to compress verification cost, on-chain verifier on chain B. No human is in the trust path." data-zh="实践上意味着：链 A 共识的轻客户端、递归 ZK 证明压缩验证成本、链 B 上的链上验证器。信任路径中无人。"></p>
+        <p data-en="<strong>Live examples</strong>: zkBridge research, Polyhedra Network, and the Psy Protocol approach detailed in the next section." data-zh="<strong>已实现示例：</strong>zkBridge 研究、Polyhedra 网络，以及下一节详述的 Psy Protocol 路径。"></p>
+        <div class="bridges">
+          <div class="bridge-row" style="border-left:3px solid var(--teal);"><span class="name" style="color:var(--teal);">ZK light client + verifier</span><span class="yr">2024+</span><span class="loss" style="color:var(--teal);">trustless</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 7 — PSY PROTOCOL -->
+<section id="psy" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 07 · <span data-en="Psy Protocol Deep Dive" data-zh="Psy Protocol 深入剖析"></span></h4>
+      <h2><span data-en="A Dogecoin↔Solana bridge with no committee." data-zh="一座无委员会的 Dogecoin↔Solana 桥。"></span></h2>
+      <p class="lede"><span data-en="The cleanest live demonstration of the trustless-bridge thesis. <strong>Psy Protocol</strong> moves value between Dogecoin and Solana — two chains with completely different consensus, scripting, and developer ecosystems — using zero-knowledge proofs. <em>No multisig. No committee. No federation.</em> The destination chain verifies the source chain's actual consensus." data-zh="去信任桥论题最干净的活体演示。<strong>Psy Protocol</strong> 在 Dogecoin 与 Solana 之间转移价值 —— 两条共识、脚本、开发者生态完全不同的链 —— 使用零知识证明。<em>无多签。无委员会。无联邦。</em>目标链验证源链的真实共识。"></span></p>
+    </div>
+
+    <div class="psy-stage">
+      <div class="psy-intro">
+        <div class="psy-mark">
+          <div class="glyph">Ψ</div>
+          <div class="name">Psy Protocol</div>
+          <div class="tag" data-en="ZK · Doge ↔ Solana" data-zh="ZK · 狗狗币 ↔ Solana"></div>
+        </div>
+        <div class="psy-content">
+          <h5 data-en="The architecture" data-zh="架构"></h5>
+          <p data-en="Psy Protocol is a <strong>zkRollup architecture</strong> applied to a cross-chain problem. The system runs four cooperating components: a <strong>Dogecoin light-client</strong> that verifies Dogecoin consensus inside a ZK proof; a <strong>scrypt-hash circuit</strong> for proving Dogecoin's proof-of-work on chains that can't natively run it; a <strong>Solana verifier program</strong> that checks proofs and updates the bridge state; and the <strong>Psy zkVM + circuit + prover</strong> that ties it all together." data-zh="Psy Protocol 是应用于跨链问题的<strong>zkRollup 架构</strong>。系统由四个协作组件运行：一个<strong>Dogecoin 轻客户端</strong>，在 ZK 证明内验证 Dogecoin 共识；一个 <strong>scrypt 哈希电路</strong>，用于在无法原生运行该哈希的链上证明 Dogecoin 的工作量证明；一个 <strong>Solana 验证器程序</strong>，检查证明并更新桥状态；以及 <strong>Psy zkVM + 电路 + 证明器</strong>，把这一切串起来。"></p>
+
+          <h5 data-en="What "no multisig" means" data-zh="「无多签」意味着什么"></h5>
+          <p data-en="In a traditional bridge, when you deposit DOGE, a group of validators sees the deposit and signs a message authorizing Solana to mint wrapped DOGE. <strong>Compromise that group → mint unbacked tokens → drain the bridge</strong>. In Psy, deposit verification is a <em>mathematical proof</em> generated by anyone, checked by the Solana program. There is no committee with a special key. No human is in the trust path." data-zh="在传统桥中，你存入 DOGE 时，一组验证人看到存款并签署消息，授权 Solana 铸造包装 DOGE。<strong>拿下该组 → 铸造无背书代币 → 掏空桥</strong>。在 Psy 中，存款验证是任何人都能生成、由 Solana 程序检查的<em>数学证明</em>。没有持特殊密钥的委员会。信任路径中无人。"></p>
+
+          <h5 data-en="Trade-offs (honest)" data-zh="代价（诚实地说）"></h5>
+          <p data-en="ZK verification is computationally expensive on the proving side. Proofs take seconds to minutes to generate, and Doge's scrypt PoW is unusually heavy to prove. The team has invested significant work in scrypt-in-ZK circuits (see <em>sp1-dogecoin-scrypt-hash</em>). Verification on Solana, however, is cheap — milliseconds. The bridge sacrifices proving speed for trust elimination." data-zh="ZK 验证在证明侧计算昂贵。证明生成需数秒到数分钟，且 Doge 的 scrypt PoW 极重。团队在 scrypt-in-ZK 电路上投入了大量工作（见 <em>sp1-dogecoin-scrypt-hash</em>）。但 Solana 上的验证便宜 —— 毫秒级。该桥以证明速度换取信任消除。"></p>
+        </div>
+      </div>
+
+      <div class="psy-flow">
+        <h6 data-en="Deposit & withdrawal flow" data-zh="存款与提取流程"></h6>
+        <svg viewBox="0 0 1100 280" id="psy-flow-svg"></svg>
+      </div>
+
+      <div class="psy-cmp">
+        <div class="psy-cmp-col bad">
+          <h6 data-en="TRADITIONAL BRIDGE · TRUSTED" data-zh="传统桥 · 受信"></h6>
+          <ul>
+            <li data-en="<strong>Trust:</strong> committee of N validators (typically 7-21)" data-zh="<strong>信任：</strong>N 个验证者组成的委员会（通常 7-21）"></li>
+            <li data-en="<strong>Security:</strong> ≤ M-of-N threshold (e.g. 5-of-7 multisig)" data-zh="<strong>安全：</strong>≤ N 中 M 阈值（如 5-of-7 多签）"></li>
+            <li data-en="<strong>Failure mode:</strong> committee compromised, key leaked, governance attack" data-zh="<strong>失败模式：</strong>委员会被攻破、密钥泄露、治理攻击"></li>
+            <li data-en="<strong>Recovery:</strong> hard fork, manual intervention, often impossible" data-zh="<strong>恢复：</strong>硬分叉、手动干预，常常不可能"></li>
+            <li data-en="<strong>Track record:</strong> $2.5B+ stolen since 2021" data-zh="<strong>历史记录：</strong>2021 年以来共被盗 25 亿美元以上"></li>
+          </ul>
+        </div>
+        <div class="psy-cmp-col good">
+          <h6 data-en="PSY APPROACH · TRUST-MINIMIZED" data-zh="PSY 路径 · 信任最小化"></h6>
+          <ul>
+            <li data-en="<strong>Trust:</strong> the cryptographic assumptions of the proof system + the security of the source chain itself" data-zh="<strong>信任：</strong>证明系统的密码学假设 + 源链自身的安全性"></li>
+            <li data-en="<strong>Security:</strong> 1-of-N (anyone can generate proofs; no special key)" data-zh="<strong>安全：</strong>1-of-N（任何人都可生成证明；无特殊密钥）"></li>
+            <li data-en="<strong>Failure mode:</strong> a flaw in the underlying proof system or the source chain itself" data-zh="<strong>失败模式：</strong>底层证明系统或源链自身的缺陷"></li>
+            <li data-en="<strong>Recovery:</strong> bug-fix in circuit code, on-chain verifier upgrade" data-zh="<strong>恢复：</strong>电路代码修复、链上验证器升级"></li>
+            <li data-en="<strong>Trade-off:</strong> proving cost & latency, ongoing R&D in efficient ZK circuits" data-zh="<strong>代价：</strong>证明成本与延迟，对高效 ZK 电路的持续研发"></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="psy-repos">
+        <b data-en="Open-source components (PsyProtocol GitHub org):" data-zh="开源组件（PsyProtocol GitHub 组织）："></b><br>
+        · <a href="https://github.com/PsyProtocol/psy-doge-solana-bridge" target="_blank" rel="noopener">psy-doge-solana-bridge</a> — the bridge end-to-end<br>
+        · <a href="https://github.com/PsyProtocol/doge-light-client" target="_blank" rel="noopener">doge-light-client</a> — feature-complete light client for verifying Dogecoin on-chain<br>
+        · <a href="https://github.com/PsyProtocol/sp1-dogecoin-scrypt-hash" target="_blank" rel="noopener">sp1-dogecoin-scrypt-hash</a> — scrypt-in-ZKP for Doge PoW<br>
+        · <a href="https://github.com/PsyProtocol/doge-on-solana" target="_blank" rel="noopener">doge-on-solana</a> — IBC-style Doge consensus verification on Solana<br>
+        · <a href="https://github.com/PsyProtocol/psy-prover" target="_blank" rel="noopener">psy-prover</a>, <a href="https://github.com/PsyProtocol/psy-compiler" target="_blank" rel="noopener">psy-compiler</a>, <a href="https://github.com/PsyProtocol/psy-sdk" target="_blank" rel="noopener">psy-sdk</a> — ZK toolchain
+      </div>
+      <div class="psy-disclaimer">
+        <b data-en="On evidence:" data-zh="关于依据："></b> <span data-en="This module summarizes the architecture as documented in the public PsyProtocol GitHub organization. For canonical specs, defer to the open-source code linked above and any official Psy Protocol documentation. Cross-chain bridges are an evolving research area." data-zh="本模块依据 PsyProtocol GitHub 公共组织所记录的架构进行概括。规范以上述开源代码与 Psy Protocol 官方文档为准。跨链桥是一个不断演化的研究领域。"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8 — TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 08 · <span data-en="Evolution Timeline" data-zh="演化时间线"></span></h4>
+      <h2><span data-en="Sixteen years, six paradigm shifts." data-zh="十六年，六次范式转移。"></span></h2>
+      <p class="lede"><span data-en="From the Bitcoin whitepaper to ZK rollups to trustless bridges, the field has compressed multiple paradigm shifts into less than two decades. Each step inherited problems from the previous and created new ones." data-zh="从比特币白皮书到 ZK 卷包再到去信任桥，该领域在不到二十年内压缩了多次范式转移。每一步都继承前者问题并创造新问题。"></span></p>
+    </div>
+
+    <div class="tl-stage">
+      <div class="tl-axis" id="tl-axis"></div>
+      <div class="tl-detail" id="tl-detail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS — TRUST SIMULATOR -->
+<section id="simulate" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 09 · <span data-en="Trust Simulator" data-zh="信任模拟器"></span></h4>
+      <h2><span data-en="Move the trust assumption. Watch the failure mode." data-zh="移动信任假设。观察失败模式。"></span></h2>
+      <p class="lede"><span data-en="Five sliders model a hypothetical bridge. Adjust the trust assumptions and see what happens to the failure mode, the recovery cost, and the practical trustlessness of the system. The model is heuristic — but the directions are real." data-zh="五个滑块模拟一座假想桥。调整信任假设，观察失败模式、恢复成本、与系统实际去信任性如何变化。模型为启发式 —— 但方向是真实的。"></span></p>
+    </div>
+
+    <div class="sim-stage">
+      <div class="sim-controls" id="sim-controls"></div>
+      <div class="sim-effects" id="sim-effects"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="The goal is not to <span class='accent'>trust nobody</span>.<br>The goal is to <span class='gold'>verify</span> what you can." data-zh="目标不是<span class='accent'>谁也不信</span>。<br>目标是<span class='gold'>验证</span>所能验证之事。"></span>
+    </p>
+    <p class="strip-attr" data-en="— Chain Essence · Coda" data-zh="— 链之本质 · 尾声"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="brand" style="margin-bottom:18px;">
+        <div class="brand-mark"><span></span></div>
+        <div class="brand-text">
+          <span data-en="Chain Essence" data-zh="链之本质"></span>
+          <small data-en="A first-principles map" data-zh="第一性原理之图"></small>
+        </div>
+      </div>
+      <p style="color:var(--text-2);font-size:.92rem;max-width:340px;line-height:1.7;font-style:italic;" data-en="A first-principles system for understanding blockchain. Part of the Psyverse portfolio." data-zh="一个理解区块链的第一性原理系统。Psyverse 矩阵的一员。"></p>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Modules" data-zh="模块"></h5>
+      <a href="#problem" data-en="Problem Layer" data-zh="问题层"></a>
+      <a href="#fundamentals" data-en="Fundamentals" data-zh="基础"></a>
+      <a href="#contracts" data-en="Smart Contracts" data-zh="智能合约"></a>
+      <a href="#trust" data-en="Trust Spectrum" data-zh="信任光谱"></a>
+      <a href="#psy" data-en="Psy Deep Dive" data-zh="Psy 深入"></a>
+      <a href="#timeline" data-en="Timeline" data-zh="时间线"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Psy Protocol" data-zh="Psy 协议"></h5>
+      <a href="https://github.com/PsyProtocol" target="_blank" rel="noopener">PsyProtocol GitHub</a>
+      <a href="https://github.com/QEDProtocol" target="_blank" rel="noopener">QEDProtocol GitHub</a>
+      <a href="https://psy.psyverse.fun">Psy psyverse site</a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Network" data-zh="网络"></h5>
+      <a href="https://psyverse.fun">Psyverse</a>
+      <a href="https://github.com/gewenbo888/chain-essence">GitHub</a>
+      <a href="mailto:gewenbo84@gmail.com">Contact</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Psyverse · Chain Essence · 链之本质</span>
+    <span data-en="Built by Gewenbo (戈文波) · v1.0" data-zh="戈文波 制作 · v1.0"></span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════ DATA ════════════════════════ */
+
+const PROBLEMS = [
+  { tag:'t1', num:'P1', name:{en:'The Trust Problem', zh:'信任问题'},
+    desc:{en:'Two parties want to exchange value over a network they don\'t control. Neither knows the other. There\'s no neutral judge. Either they trust a third party (a bank, a payment processor) and accept that party\'s costs, censorship, and failure modes — or they need a different solution.', zh:'两方想在不受其控制的网络上交换价值。两方互不相识。没有中立裁判。要么信任第三方（银行、支付商）并接受其成本、审查与失败模式，要么需要另一种方案。'},
+    example:{en:'<b>Pre-2009 answer:</b> trust Visa, PayPal, your government. <b>The hidden cost:</b> any of them can freeze, censor, or fail.', zh:'<b>2009 年前的答案：</b>信任 Visa、PayPal、你的政府。<b>隐藏成本：</b>任一方都可冻结、审查或失败。'} },
+  { tag:'t2', num:'P2', name:{en:'Double Spending', zh:'双花问题'},
+    desc:{en:'Digital files copy infinitely. If money is just digital data, what stops me from sending the same coin to two people simultaneously? In the physical world, a $20 bill is gone the moment I hand it over. In digital, without a central ledger or a clever protocol, the bill exists forever — uncountably.', zh:'数字文件可无限复制。若货币只是数字数据，何以阻止我同时把同一枚硬币发给两人？现实世界中，递出 20 美元后即不复有；数字世界中，无中央账本或精巧协议，钞票永存且不可计数。'},
+    example:{en:'<b>Bitcoin\'s key innovation:</b> the chain orders transactions, the longest chain wins, double-spends are mathematically detectable.', zh:'<b>比特币的核心创新：</b>链对交易排序，最长链胜出，双花数学可检测。'} },
+  { tag:'t3', num:'P3', name:{en:'Centralized Failure', zh:'中心化失败'},
+    desc:{en:'A single coordinator is also a single point of failure. They can be hacked. They can be censored by a state. They can fail accidentally. They can change the rules. Even if they\'re honest today, "honest" is a property of the current management — not the legal entity.', zh:'单一协调者也即单点故障。可被黑、可被国家审查、可意外失败、可改变规则。即便今日诚实，"诚实"也只是当前管理层的属性 —— 而非法人本身的属性。'},
+    example:{en:'<b>Examples:</b> Mt. Gox (2014, $460M), FTX (2022, $8B). Each failure was the failure of <em>one</em> trusted party.', zh:'<b>例：</b>Mt. Gox（2014，4.6 亿）、FTX（2022，80 亿）。每次失败都是<em>一个</em>受信方的失败。'} },
+  { tag:'t4', num:'P4', name:{en:'Coordination Costs', zh:'协调成本'},
+    desc:{en:'Even when no single party fails, getting many parties to agree on what happened is genuinely expensive. International settlement takes days. Legal disputes take years. The cost of coordination at scale is one of civilization\'s largest hidden taxes — blockchain shifts this cost from human institutions to math.', zh:'即便无单方失败，让多方就「发生了什么」达成共识本身代价不菲。国际结算需数日。法律纠纷需数年。规模化协调成本是文明最大的隐藏税之一 —— 区块链将此成本从人类制度转移到数学。'},
+    example:{en:'<b>SWIFT:</b> ~3 days, 3-7% in fees. <b>On-chain settlement:</b> seconds, fractions of a cent (post-L2).', zh:'<b>SWIFT：</b>约 3 日、3-7% 手续费。<b>链上结算：</b>秒级、分币以下（L2 之后）。'} },
+];
+
+const FUND = [
+  { name:{en:'Block', zh:'区块'}, lbl:'PRIMITIVE 01',
+    desc:{en:'A container holding (a) a list of transactions, (b) a timestamp, (c) a reference to the previous block via its hash. Blocks are produced at a regular cadence (10 min for Bitcoin, ~12 sec for Ethereum).', zh:'一个容器，包含 (a) 交易列表、(b) 时间戳、(c) 通过哈希指向上一区块的引用。区块以固定节奏产生（比特币 10 分钟、以太坊约 12 秒）。'},
+    formula:'block(N) = { txs, time, prev_hash, nonce }' },
+  { name:{en:'Hash', zh:'哈希'}, lbl:'PRIMITIVE 02',
+    desc:{en:'A one-way function: input → fixed-length string. Tiny input change → completely different output. The hash of block N includes the hash of block N-1, so any tampering with old blocks changes every subsequent hash.', zh:'单向函数：输入 → 定长字符串。输入微变 → 输出全变。区块 N 的哈希包含区块 N-1 的哈希，因此对旧区块的任何篡改都会改变后续每个哈希。'},
+    formula:'hash(N) = SHA256( block(N) )' },
+  { name:{en:'Consensus', zh:'共识'}, lbl:'PRIMITIVE 03',
+    desc:{en:'A procedure for many independent nodes to agree on which chain is the "real" one. Bitcoin uses Proof-of-Work (most cumulative computation wins). Ethereum (post-2022) uses Proof-of-Stake (most staked value backs the chain).', zh:'让许多独立节点就「哪条链是真链」达成共识的程序。比特币用工作量证明（累积算力最多者胜）。以太坊（2022 后）用权益证明（质押价值最多者背书该链）。'},
+    formula:'consensus = max(work | stake | other)' },
+];
+
+const SC_EVO = [
+  { stage:'2009', name:{en:'Bitcoin Script', zh:'比特币脚本'},
+    desc:{en:'Stack-based, intentionally non-Turing-complete. Can express simple conditions: multi-sig, time locks. Cannot do loops or arbitrary computation. Designed for safety, not power.', zh:'栈式，刻意非图灵完备。可表达简单条件：多签、时间锁。不能循环或任意计算。为安全而设计，非为算力。'} },
+  { stage:'2013', name:{en:'Mastercoin / Coloured Coins', zh:'Mastercoin / 彩色币'},
+    desc:{en:'Layered protocols on Bitcoin trying to encode richer logic. Limited by Bitcoin\'s scripting model. The lesson: programmability needs a chain designed for it.', zh:'在比特币上的分层协议，试图编码更丰富逻辑。受限于比特币脚本模型。教训：可编程性需要为之设计的链。'} },
+  { stage:'2015', name:{en:'Ethereum + EVM', zh:'以太坊 + EVM'},
+    desc:{en:'Vitalik Buterin\'s response: a Turing-complete VM, accounts (not just UTXOs), and a gas-metering system to prevent infinite loops. The first generic world computer.', zh:'Vitalik 的回应：图灵完备虚拟机、账户（而非仅 UTXO）、防无限循环的 gas 计量系统。首台通用世界计算机。'} },
+  { stage:'2017-2020', name:{en:'DeFi explosion', zh:'DeFi 爆发'},
+    desc:{en:'Smart contracts compose: Uniswap, Compound, Aave. "Money legos." Massive capital growth, but also massive exploits — code bugs become real money lost.', zh:'智能合约可组合：Uniswap、Compound、Aave。"金钱乐高"。资本规模暴涨，但漏洞也巨大 —— 代码 bug 即真实金钱损失。'} },
+  { stage:'2022+', name:{en:'L2 + ZK rollups', zh:'L2 + ZK 卷包'},
+    desc:{en:'Smart contracts move off-chain for execution, with cryptographic proofs of correctness posted back to Ethereum. Inherits L1 security, gains 10-100× scalability.', zh:'智能合约移至链下执行，并将正确性密码学证明回提至以太坊。继承 L1 安全性，获得 10-100 倍可扩展性。'} },
+];
+
+const TRADEOFFS = [
+  { left:{n:{en:'Decentralization',zh:'去中心化'}}, right:{n:{en:'Scalability',zh:'可扩展性'}},
+    desc:{en:'A truly decentralized chain requires every node to verify every transaction. The more decentralized, the slower. Bitcoin: 7 tx/sec. Centralized DBs: 100,000 tx/sec.', zh:'真正去中心化的链要求每个节点验证每个交易。越去中心化，越慢。比特币：7 tx/秒。中心化数据库：10 万 tx/秒。'},
+    examples:{en:'<b>High decentralization:</b> Bitcoin. <b>High scale, low decentralization:</b> Solana, BSC.', zh:'<b>高度去中心化：</b>比特币。<b>高扩展、低去中心化：</b>Solana、BSC。'} },
+  { left:{n:{en:'Security',zh:'安全性'}}, right:{n:{en:'Usability',zh:'可用性'}},
+    desc:{en:'Self-custody = max security but most users mishandle keys. Custodial wallets = high usability but you trust the company. Account-abstraction is trying to bridge this in 2024-25.', zh:'自托管 = 最大安全但多数用户误操作密钥。托管钱包 = 高可用但需信任公司。账户抽象正在 2024-25 弥合此鸿沟。'},
+    examples:{en:'<b>Max security:</b> hardware wallet. <b>Max usability:</b> Coinbase, Binance custody.', zh:'<b>最大安全：</b>硬件钱包。<b>最大可用：</b>Coinbase、币安托管。'} },
+  { left:{n:{en:'Trust',zh:'信任'}}, right:{n:{en:'Performance',zh:'性能'}},
+    desc:{en:'Cryptographic verification is expensive — proving consensus on another chain takes seconds to minutes. Trusted bridges are instant. Choosing trust-minimization means accepting latency.', zh:'密码学验证昂贵 —— 在另一链上证明共识需数秒到数分钟。受信桥即时。选择信任最小化即接受延迟。'},
+    examples:{en:'<b>Trust-minimized:</b> Psy ZK bridge. <b>Performance-first:</b> centralized exchange transfer.', zh:'<b>信任最小化：</b>Psy ZK 桥。<b>性能优先：</b>中心化交易所内部转账。'} },
+];
+
+const TRUST_SPECTRUM = [
+  { name:{en:'Internal database', zh:'内部数据库'}, sub:{en:'centralized · banks, exchanges', zh:'中心化 · 银行、交易所'}, level:'high', x:60, levelLabel:{en:'Trust required',zh:'需高度信任'}, failure:{en:'Single party',zh:'单方'}, recovery:{en:'Lawsuit',zh:'起诉'} },
+  { name:{en:'Federated chain', zh:'联邦链'}, sub:{en:'consortium · Hyperledger, Quorum', zh:'联盟 · Hyperledger, Quorum'}, level:'high', x:200, levelLabel:{en:'Trust required',zh:'需高度信任'}, failure:{en:'Cartel',zh:'卡特尔'}, recovery:{en:'Renegotiation',zh:'重新谈判'} },
+  { name:{en:'Multi-sig wallet', zh:'多签钱包'}, sub:{en:'M-of-N keys · Gnosis Safe', zh:'M-of-N 密钥 · Gnosis Safe'}, level:'med', x:340, levelLabel:{en:'Some trust',zh:'部分信任'}, failure:{en:'M of N keys',zh:'M-of-N 密钥'}, recovery:{en:'Hard fork',zh:'硬分叉'} },
+  { name:{en:'Optimistic bridge', zh:'乐观式桥'}, sub:{en:'fraud-proof window · early Optimism, Arbitrum', zh:'欺诈证明窗口 · 早期 Optimism、Arbitrum'}, level:'med', x:480, levelLabel:{en:'Some trust',zh:'部分信任'}, failure:{en:'Honest watcher absent',zh:'诚实观察者缺席'}, recovery:{en:'Challenge period',zh:'挑战期'} },
+  { name:{en:'Proof-of-Stake L1', zh:'PoS L1'}, sub:{en:'majority of stake honest · Ethereum, Solana', zh:'多数质押诚实 · 以太坊、Solana'}, level:'low', x:620, levelLabel:{en:'Crypto-economic',zh:'密码学+经济'}, failure:{en:'>1/3 stake collusion',zh:'>1/3 质押共谋'}, recovery:{en:'Slashing, social fork',zh:'削减、社会分叉'} },
+  { name:{en:'Proof-of-Work L1', zh:'PoW L1'}, sub:{en:'most hashpower honest · Bitcoin', zh:'多数算力诚实 · 比特币'}, level:'low', x:760, levelLabel:{en:'Crypto-economic',zh:'密码学+经济'}, failure:{en:'>50% hashpower attack',zh:'>50% 算力攻击'}, recovery:{en:'Difficulty adjusts',zh:'难度调整'} },
+  { name:{en:'ZK rollup', zh:'ZK 卷包'}, sub:{en:'proof of correct execution · zkSync, StarkNet, Polygon zkEVM', zh:'正确执行的证明 · zkSync、StarkNet、Polygon zkEVM'}, level:'low', x:900, levelLabel:{en:'Cryptographic',zh:'密码学'}, failure:{en:'Bug in circuits',zh:'电路 bug'}, recovery:{en:'Audit + upgrade',zh:'审计 + 升级'} },
+  { name:{en:'ZK trustless bridge', zh:'ZK 去信任桥'}, sub:{en:'cryptographic verification of source chain · Psy Protocol', zh:'对源链的密码学验证 · Psy Protocol'}, level:'low', x:1040, levelLabel:{en:'Cryptographic',zh:'密码学'}, failure:{en:'Proof system / source chain flaw',zh:'证明系统 / 源链缺陷'}, recovery:{en:'Circuit fix',zh:'电路修复'} },
+];
+
+const TIMELINE = [
+  { t:'2008', name:{en:'Bitcoin whitepaper', zh:'比特币白皮书'},
+    desc:{en:'Satoshi Nakamoto publishes "Bitcoin: A Peer-to-Peer Electronic Cash System" — the first paper to combine PoW, blocks, hashes, and economic incentives into a single working answer to double-spending.', zh:'中本聪发表《比特币：一种点对点电子现金系统》—— 首篇将 PoW、区块、哈希、经济激励组合为双花问题可行答案的论文。'},
+    impact:{en:['First peer-to-peer money without intermediaries','Proof-of-Work as Sybil resistance','Economic incentives align security'], zh:['首个无中介的点对点货币','工作量证明作为女巫攻击防御','经济激励对齐安全性']} },
+  { t:'2009', name:{en:'Bitcoin genesis block', zh:'比特币创世区块'},
+    desc:{en:'January 3, 2009: the first Bitcoin block is mined. Embedded in it: a Times headline about bank bailouts — a political statement about why this exists. The chain has run continuously for 16+ years without downtime.', zh:'2009 年 1 月 3 日：第一个比特币区块被挖出。其中嵌入《泰晤士报》关于银行救助的标题 —— 关于为何存在的政治声明。此链 16+ 年连续运行，无停机。'},
+    impact:{en:['First operational blockchain','Established the "uptime" benchmark','Created the Bitcoin economy'], zh:['首个运行中的区块链','奠定"在线时间"基准','创立比特币经济']} },
+  { t:'2015', name:{en:'Ethereum + EVM', zh:'以太坊 + EVM'},
+    desc:{en:'Vitalik Buterin\'s Ethereum launches with a Turing-complete VM. The chain is now general-purpose: any program, any state machine, any verifiable computation.', zh:'Vitalik Buterin 的以太坊上线，搭载图灵完备虚拟机。链成为通用目的：任何程序、任何状态机、任何可验证计算。'},
+    impact:{en:['First general-purpose blockchain','Created the smart contract category','Enabled DeFi, NFTs, DAOs'], zh:['首个通用区块链','创立智能合约类别','使 DeFi、NFT、DAO 成为可能']} },
+  { t:'2020', name:{en:'DeFi summer', zh:'DeFi 之夏'},
+    desc:{en:'Total Value Locked in DeFi protocols grows from $1B to $20B in months. Uniswap, Compound, Aave become household names in crypto. Composability ("money legos") proves the smart-contract thesis.', zh:'DeFi 协议总锁仓量数月内从 10 亿增至 200 亿美元。Uniswap、Compound、Aave 成为加密圈家喻户晓的名字。可组合性（"金钱乐高"）证实智能合约论。'},
+    impact:{en:['DeFi as a category established','Composability proves valuable','Bridge problem becomes acute (multi-chain TVL)'], zh:['DeFi 类别成立','可组合性证其价值','桥问题趋紧（多链 TVL）']} },
+  { t:'2021', name:{en:'L2 rollups go live', zh:'L2 卷包上线'},
+    desc:{en:'Optimism, Arbitrum, zkSync deploy mainnet. Move execution off Ethereum L1, post compressed proofs back. 10-100× throughput at L1 security. Two flavors emerge: optimistic (assume honesty) and ZK (prove honesty).', zh:'Optimism、Arbitrum、zkSync 主网上线。将执行移出以太坊 L1，回提压缩证明。在 L1 安全性下吞吐 10-100 倍。出现两种风味：乐观式（假设诚实）与 ZK（证明诚实）。'},
+    impact:{en:['Scaling without sacrificing security','ZK proofs become production technology','Bridge between L1 and L2 still requires trust'], zh:['不舍安全性的扩展','ZK 证明成为生产技术','L1 与 L2 间桥仍需信任']} },
+  { t:'2022-23', name:{en:'Bridge collapse era', zh:'桥的崩塌时代'},
+    desc:{en:'Ronin ($625M), Wormhole ($326M), Nomad ($190M), Harmony ($100M) all hacked. Total bridge losses pass $2.5B. Industry recognizes bridges are the weakest link in the multi-chain stack.', zh:'Ronin（6.25 亿）、Wormhole（3.26 亿）、Nomad（1.9 亿）、Harmony（1 亿）相继被黑。桥总损失超 25 亿美元。行业意识到桥是多链栈中最薄弱环节。'},
+    impact:{en:['Multisig bridges proven catastrophically risky','Demand for trust-minimized bridges','ZK bridge research accelerates'], zh:['多签桥被证灾难性高风险','对信任最小化桥的需求','ZK 桥研究加速']} },
+  { t:'2024+', name:{en:'ZK & trustless bridges', zh:'ZK 与去信任桥'},
+    desc:{en:'Polyhedra Network, zkBridge, Psy Protocol all ship working ZK-based bridges. The thesis: verify the source chain\'s consensus directly on the destination, using cryptographic proofs. Trust shrinks to the proof system\'s soundness.', zh:'Polyhedra 网络、zkBridge、Psy Protocol 相继推出可运行的 ZK 桥。论点：在目标链上直接验证源链共识，使用密码学证明。信任收缩至证明系统的可靠性。'},
+    impact:{en:['First-generation trustless bridges in production','Doge↔Solana via Psy: a non-EVM proof of concept','Proof generation cost falls 10× per year'], zh:['首代去信任桥进入生产','经 Psy 的 Doge↔Solana：非 EVM 概念验证','证明生成成本年降 10 倍']} },
+];
+
+const SIM_VARS = [
+  { id:'committee', label:{en:'Committee size (signers)', zh:'委员会规模（签名者）'}, min:0, max:21, init:7, step:1 },
+  { id:'threshold', label:{en:'Required signatures (M-of-N)', zh:'所需签名数 (M-of-N)'}, min:1, max:21, init:5, step:1 },
+  { id:'zk', label:{en:'ZK verification (0 = none, 100 = full)', zh:'ZK 验证 (0=无, 100=完全)'}, min:0, max:100, init:0, step:5 },
+  { id:'value', label:{en:'TVL at risk ($M)', zh:'风险 TVL（百万美元）'}, min:1, max:1000, init:100, step:10 },
+  { id:'attacker', label:{en:'Attacker resourcefulness (1-10)', zh:'攻击者资源 (1-10)'}, min:1, max:10, init:5, step:1 },
+];
+
+/* ════════════════════════ I18N ════════════════════════ */
+function isZh(){ return document.body.classList.contains('zh'); }
+function applyLang(lang){
+  document.body.classList.toggle('zh', lang==='zh');
+  localStorage.setItem('ce-lang', lang);
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  document.getElementById('lang-btn').textContent = lang==='zh' ? 'EN' : '中文';
+  document.querySelectorAll('[data-en], [data-zh]').forEach(el=>{
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    const txt = lang==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+    if (txt != null) el.innerHTML = txt;
+  });
+  renderProb(); renderFund(); renderChain(); renderSC(); renderTradeoffs(); renderTrustSpectrum(); renderTimeline(); renderPsyFlow(); renderSimControls(); renderSimEffects();
+}
+document.getElementById('lang-btn').onclick=()=>applyLang(isZh()?'en':'zh');
+
+/* ════════════════════════ MODULE 1 — PROBLEM ════════════════════════ */
+function renderProb(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('prob-stage').innerHTML = PROBLEMS.map(p=>`
+    <div class="prob-card ${p.tag}">
+      <div class="num">${p.num}</div>
+      <h5>${p.name[lang]}</h5>
+      <p>${p.desc[lang]}</p>
+      <div class="example">${p.example[lang]}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 2 — FUNDAMENTALS ════════════════════════ */
+function renderFund(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('fund-grid').innerHTML = FUND.map(f=>`
+    <div class="fund-card">
+      <div class="lbl">${f.lbl}</div>
+      <h5>${f.name[lang]}</h5>
+      <p>${f.desc[lang]}</p>
+      <div class="formula-line">${f.formula}</div>
+    </div>
+  `).join('');
+}
+function renderChain(){
+  const svg = document.getElementById('chain-svg');
+  let html = '';
+  // 5 connected blocks
+  for (let i = 0; i < 5; i++) {
+    const x = 30 + i * 155;
+    html += `<g>
+      <rect x="${x}" y="40" width="120" height="80" fill="#11161e" stroke="#56e6c8" stroke-width="1.5"/>
+      <text x="${x+10}" y="58" fill="#56e6c8" font-family="JetBrains Mono" font-size="9" letter-spacing="1">BLOCK ${i+1}</text>
+      <line x1="${x+10}" y1="68" x2="${x+110}" y2="68" stroke="rgba(231,236,242,.15)" stroke-width="1"/>
+      <text x="${x+10}" y="84" fill="#e7ecf2" font-family="JetBrains Mono" font-size="9">prev: ${i===0?'(genesis)':'0x'+(0xa3f4+i*7).toString(16)}</text>
+      <text x="${x+10}" y="100" fill="#e7ecf2" font-family="JetBrains Mono" font-size="9">hash: 0x${(0xa3f4+(i+1)*7).toString(16)}</text>
+      <text x="${x+10}" y="114" fill="#ffd166" font-family="JetBrains Mono" font-size="9">txs: ${Math.floor(40+Math.random()*60)}</text>
+    </g>`;
+    if (i > 0) {
+      html += `<path d="M ${30+(i-1)*155+120} 80 L ${x} 80" stroke="#56e6c8" stroke-width="1.5" marker-end="url(#arr)"/>`;
+    }
+  }
+  html += `<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#56e6c8"/></marker></defs>`;
+  svg.innerHTML = html;
+}
+
+/* ════════════════════════ MODULE 3 — SMART CONTRACTS ════════════════════════ */
+function renderSC(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('sc-evo').innerHTML = SC_EVO.map(s=>`
+    <div class="sc-step">
+      <div class="stage">${s.stage}</div>
+      <div class="name">${s.name[lang]}</div>
+      <p>${s.desc[lang]}</p>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 4 — TRADE-OFFS ════════════════════════ */
+function renderTradeoffs(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('to-stage').innerHTML = TRADEOFFS.map(t=>`
+    <div class="to-card">
+      <div class="axis">
+        <div class="left"><div class="name">${t.left.n[lang]}</div></div>
+        <div class="vs">${lang==='zh'?'对':'vs'}</div>
+        <div class="right"><div class="name">${t.right.n[lang]}</div></div>
+      </div>
+      <p>${t.desc[lang]}</p>
+      <div class="examples">${t.examples[lang]}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 5 — TRUST SPECTRUM ════════════════════════ */
+function renderTrustSpectrum(){
+  const lang = isZh()?'zh':'en';
+  let html = '';
+  // gradient axis
+  html += `<defs><linearGradient id="trustgrad" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#ff6b9d"/><stop offset="50%" stop-color="#ffd166"/><stop offset="100%" stop-color="#56e6c8"/></linearGradient></defs>`;
+  html += `<rect x="20" y="100" width="1060" height="14" fill="url(#trustgrad)" opacity=".6"/>`;
+  html += `<text x="20" y="92" fill="#ff6b9d" font-family="JetBrains Mono" font-size="11" letter-spacing="1">${lang==='zh'?'← 信任要求高':'← MORE TRUST REQUIRED'}</text>`;
+  html += `<text x="1080" y="92" text-anchor="end" fill="#56e6c8" font-family="JetBrains Mono" font-size="11" letter-spacing="1">${lang==='zh'?'信任最小化 →':'TRUSTLESS →'}</text>`;
+  // dots
+  TRUST_SPECTRUM.forEach((t,i)=>{
+    const fill = t.level==='high'?'#ff6b9d':t.level==='med'?'#ffd166':'#56e6c8';
+    html += `<circle cx="${t.x}" cy="107" r="9" fill="#0a0d12" stroke="${fill}" stroke-width="2"/>`;
+    html += `<line x1="${t.x}" y1="116" x2="${t.x}" y2="${i%2===0?140:170}" stroke="${fill}" stroke-width="1" opacity=".5"/>`;
+    html += `<text x="${t.x}" y="${i%2===0?156:186}" text-anchor="middle" fill="#e7ecf2" font-family="IBM Plex Sans" font-size="11" font-weight="500">${t.name[lang]}</text>`;
+    html += `<text x="${t.x}" y="${i%2===0?170:200}" text-anchor="middle" fill="${fill}" font-family="JetBrains Mono" font-size="9" letter-spacing="1">${t.level.toUpperCase()}</text>`;
+  });
+  document.getElementById('ts-svg').innerHTML = html;
+  // table
+  const head = `<div class="ts-row head">
+    <div data-en="System" data-zh="系统">${lang==='zh'?'系统':'System'}</div>
+    <div data-en="Trust" data-zh="信任">${lang==='zh'?'信任':'Trust'}</div>
+    <div data-en="Failure mode" data-zh="失败模式">${lang==='zh'?'失败模式':'Failure mode'}</div>
+    <div data-en="Recovery" data-zh="恢复">${lang==='zh'?'恢复':'Recovery'}</div>
+  </div>`;
+  const labelMap = {high:lang==='zh'?'高':'HIGH', med:lang==='zh'?'中':'MED', low:lang==='zh'?'低':'LOW'};
+  const rows = TRUST_SPECTRUM.map(t=>`
+    <div class="ts-row">
+      <div class="name">${t.name[lang]}<small>${t.sub[lang]}</small></div>
+      <div class="level ${t.level}">${labelMap[t.level]}</div>
+      <div class="num">${t.failure[lang]}</div>
+      <div class="num">${t.recovery[lang]}</div>
+    </div>
+  `).join('');
+  document.getElementById('ts-table').innerHTML = head + rows;
+}
+
+/* ════════════════════════ MODULE 7 — PSY FLOW ════════════════════════ */
+function renderPsyFlow(){
+  const lang = isZh()?'zh':'en';
+  let html = '';
+  // Three columns: Dogecoin, Prover, Solana
+  html += `<rect x="40" y="40" width="220" height="200" fill="#11161e" stroke="#7fb6e0" stroke-width="1.5"/>`;
+  html += `<text x="150" y="70" text-anchor="middle" fill="#7fb6e0" font-family="JetBrains Mono" font-size="11" letter-spacing="1">DOGECOIN</text>`;
+  html += `<text x="150" y="90" text-anchor="middle" fill="#e7ecf2" font-family="IBM Plex Sans" font-size="13">${lang==='zh'?'源链 (锁定)':'Source chain (lock)'}</text>`;
+  html += `<text x="150" y="120" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">1. ${lang==='zh'?'用户存入 DOGE':'user deposits DOGE'}</text>`;
+  html += `<text x="150" y="140" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">2. ${lang==='zh'?'交易写入区块':'tx in a block'}</text>`;
+  html += `<text x="150" y="160" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">3. ${lang==='zh'?'区块被 PoW 确认':'block PoW-confirmed'}</text>`;
+  html += `<text x="150" y="200" text-anchor="middle" fill="#7fb6e0" font-family="EB Garamond" font-style="italic" font-size="11">${lang==='zh'?'(任何 Doge 节点都可见)':'(visible to any Doge node)'}</text>`;
+
+  html += `<rect x="380" y="40" width="280" height="200" fill="#11161e" stroke="#a78bfa" stroke-width="1.5"/>`;
+  html += `<text x="520" y="70" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-size="11" letter-spacing="1">ZK PROVER (off-chain)</text>`;
+  html += `<text x="520" y="90" text-anchor="middle" fill="#e7ecf2" font-family="IBM Plex Sans" font-size="13">${lang==='zh'?'证明生成':'proof generation'}</text>`;
+  html += `<text x="520" y="120" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">4. ${lang==='zh'?'读取 Doge 区块头':'read Doge headers'}</text>`;
+  html += `<text x="520" y="140" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">5. ${lang==='zh'?'生成 scrypt PoW 证明':'generate scrypt PoW proof'}</text>`;
+  html += `<text x="520" y="160" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">6. ${lang==='zh'?'证明：交易已在共识中确认':'prove: tx is in consensus'}</text>`;
+  html += `<text x="520" y="200" text-anchor="middle" fill="#a78bfa" font-family="EB Garamond" font-style="italic" font-size="11">${lang==='zh'?'(任何人都可生成 — 无特权角色)':'(anyone can generate — no privileged role)'}</text>`;
+
+  html += `<rect x="780" y="40" width="280" height="200" fill="#11161e" stroke="#56e6c8" stroke-width="1.5"/>`;
+  html += `<text x="920" y="70" text-anchor="middle" fill="#56e6c8" font-family="JetBrains Mono" font-size="11" letter-spacing="1">SOLANA</text>`;
+  html += `<text x="920" y="90" text-anchor="middle" fill="#e7ecf2" font-family="IBM Plex Sans" font-size="13">${lang==='zh'?'目标链 (验证 + 铸造)':'destination (verify + mint)'}</text>`;
+  html += `<text x="920" y="120" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">7. ${lang==='zh'?'验证器接收证明':'verifier receives proof'}</text>`;
+  html += `<text x="920" y="140" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">8. ${lang==='zh'?'链上检查 (毫秒级)':'on-chain check (ms)'}</text>`;
+  html += `<text x="920" y="160" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="10">9. ${lang==='zh'?'若有效 → 铸造包装 DOGE':'if valid → mint wrapped DOGE'}</text>`;
+  html += `<text x="920" y="200" text-anchor="middle" fill="#56e6c8" font-family="EB Garamond" font-style="italic" font-size="11">${lang==='zh'?'(数学验证，无委员会)':'(math verifies — no committee)'}</text>`;
+
+  // Arrows
+  html += `<path d="M 260 140 L 380 140" stroke="#56e6c8" stroke-width="2" marker-end="url(#parr)"/>`;
+  html += `<path d="M 660 140 L 780 140" stroke="#56e6c8" stroke-width="2" marker-end="url(#parr)"/>`;
+  html += `<defs><marker id="parr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#56e6c8"/></marker></defs>`;
+
+  html += `<text x="550" y="270" text-anchor="middle" fill="#e7ecf2" font-family="EB Garamond" font-style="italic" font-size="13">${lang==='zh'?'反向（提取）：用户在 Solana 销毁包装 DOGE → 生成证明 → Doge 上释放原始 DOGE':'Reverse (withdraw): user burns wrapped DOGE on Solana → proof generated → original DOGE released on Doge'}</text>`;
+
+  document.getElementById('psy-flow-svg').innerHTML = html;
+}
+
+/* ════════════════════════ MODULE 8 — TIMELINE ════════════════════════ */
+let curTL = 0;
+function renderTimeline(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('tl-axis').innerHTML = TIMELINE.map((e,i)=>{
+    const pct = (i/(TIMELINE.length-1))*100;
+    return `<div class="tl-event ${i===curTL?'active':''}" data-i="${i}" style="left:${pct}%;">
+      <div class="tl-event-label">${e.t}<small>${e.name[lang].split('+')[0].trim().slice(0,14)}</small></div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.tl-event').forEach(d=>d.onclick=()=>{ curTL=+d.dataset.i; renderTimeline(); });
+  const e = TIMELINE[curTL];
+  document.getElementById('tl-detail').innerHTML = `
+    <div>
+      <div class="when">${e.t}</div>
+      <div class="title">${e.name[lang]}</div>
+    </div>
+    <div class="body">
+      <p>${e.desc[lang]}</p>
+      <h5>${lang==='zh'?'对生态的影响':'Impact on the ecosystem'}</h5>
+      <ul>${(lang==='zh'?e.impact.zh:e.impact.en).map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+  `;
+}
+
+/* ════════════════════════ MODULE 9 — SIMULATOR ════════════════════════ */
+const simState = {};
+SIM_VARS.forEach(v=>simState[v.id] = v.init);
+function renderSimControls(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('sim-controls').innerHTML = SIM_VARS.map(v=>`
+    <div class="sim-slider">
+      <div class="top"><span class="lbl">${v.label[lang]}</span><span class="val">${simState[v.id]}</span></div>
+      <input type="range" data-id="${v.id}" min="${v.min}" max="${v.max}" step="${v.step}" value="${simState[v.id]}">
+    </div>
+  `).join('');
+  document.querySelectorAll('.sim-slider input').forEach(inp=>{
+    inp.oninput = e=>{ simState[e.target.dataset.id] = parseFloat(e.target.value); renderSimControls(); renderSimEffects(); };
+  });
+}
+function renderSimEffects(){
+  const lang = isZh()?'zh':'en';
+  const c = simState.committee, m = simState.threshold, zk = simState.zk, val = simState.value, atk = simState.attacker;
+  // Effective threshold (can't exceed committee size)
+  const effM = Math.min(m, c);
+  // Trust score: lower is better (more trustless)
+  let trust = 0;
+  if (c > 0 && zk < 100) {
+    // Vulnerable to committee compromise
+    const compromiseDifficulty = effM * (10 - atk);
+    trust = Math.max(0, 100 - compromiseDifficulty * 2);
+  }
+  if (zk >= 100 && c === 0) {
+    trust = 5; // pure ZK = ~trustless (small residual: circuit bug risk)
+  } else if (zk > 0) {
+    trust = trust * (1 - zk/100) + 5 * (zk/100);
+  }
+  trust = Math.max(0, Math.min(100, trust));
+  const trustLabel = trust > 75 ? (lang==='zh'?'高度受信':'HIGH-TRUST') : trust > 40 ? (lang==='zh'?'中度受信':'MED-TRUST') : trust > 15 ? (lang==='zh'?'低信任':'LOW-TRUST') : (lang==='zh'?'近去信任':'~TRUSTLESS');
+  // Attack EV
+  const attackCost = c === 0 ? 999 : effM * (10 - atk) * 2 + (zk > 0 ? zk * 5 : 0);
+  const attackEV = val - attackCost;
+  // Failure mode
+  let failMode;
+  if (zk >= 80 && c === 0) failMode = lang==='zh' ? '电路 bug 或源链缺陷' : 'circuit bug / source-chain flaw';
+  else if (c === 0) failMode = lang==='zh' ? '无桥' : 'no bridge';
+  else if (zk === 0) failMode = lang==='zh' ? '攻破 '+effM+'-of-'+c+' 委员会' : 'compromise '+effM+'-of-'+c+' committee';
+  else failMode = lang==='zh' ? '混合：委员会 + 证明系统' : 'hybrid: committee + proof system';
+  // Latency
+  const latency = zk > 0 ? Math.round(10 + zk * 0.6) : 2;
+  document.getElementById('sim-effects').innerHTML = `
+    <div class="sim-fx ${trust > 50 ? 'bad' : trust > 20 ? 'neutral' : 'good'}">
+      <div class="domain">${lang==='zh'?'信任级别':'TRUST LEVEL'}</div>
+      <div class="desc">${trustLabel} · ${lang==='zh'?'信任分':'trust score'}: ${Math.round(trust)}/100</div>
+      <div class="delta">${trust > 50 ? '⚠' : trust > 20 ? '~' : '✓'} ${Math.round(trust)}</div>
+    </div>
+    <div class="sim-fx ${attackEV > 0 ? 'bad' : 'good'}">
+      <div class="domain">${lang==='zh'?'攻击 EV':'ATTACK EV'}</div>
+      <div class="desc">${lang==='zh'?'值得攻击如果':'Worth attacking if'} EV > $0 · = ${attackEV > 0 ? '$'+attackEV+'M' : (lang==='zh'?'不经济':'unprofitable')}</div>
+      <div class="delta">${attackEV > 0 ? '+$'+attackEV+'M' : '∅'}</div>
+    </div>
+    <div class="sim-fx neutral">
+      <div class="domain">${lang==='zh'?'失败模式':'FAILURE MODE'}</div>
+      <div class="desc">${failMode}</div>
+      <div class="delta">—</div>
+    </div>
+    <div class="sim-fx neutral">
+      <div class="domain">${lang==='zh'?'确认延迟':'CONFIRMATION'}</div>
+      <div class="desc">${lang==='zh'?'平均':'~'} ${latency} ${lang==='zh'?'秒':'sec'}</div>
+      <div class="delta">${latency}s</div>
+    </div>
+    <div class="sim-fx ${zk >= 50 && c === 0 ? 'good' : 'bad'}">
+      <div class="domain">${lang==='zh'?'桥类型':'BRIDGE CLASS'}</div>
+      <div class="desc">${zk >= 80 && c === 0 ? (lang==='zh'?'去信任 ZK 桥（如 Psy）':'Trustless ZK bridge (Psy-like)') : c > 0 && zk === 0 ? (lang==='zh'?'多签桥（高风险）':'Multisig bridge (high risk)') : (lang==='zh'?'混合 / 过渡':'Hybrid / transitional')}</div>
+      <div class="delta">${zk >= 80 && c === 0 ? '✓' : c > 0 && zk === 0 ? '⚠' : '~'}</div>
+    </div>
+  `;
+}
+
+/* ════════════════════════ INIT ════════════════════════ */
+applyLang(localStorage.getItem('ce-lang') || 'en');
+
+const io = new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+document.querySelectorAll('.section-head, .prob-stage, .fund-stage, .sc-stage, .to-stage, .ts-stage, .xc-stage, .psy-stage, .tl-stage, .sim-stage').forEach(el=>{
+  el.classList.add('fadeup'); io.observe(el);
+});
+</script>
+</body>
+</html>
